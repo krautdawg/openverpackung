@@ -1,0 +1,20 @@
+{
+  "name": "openverpackung",
+  "version": "0.1.0",
+  "description": "Connects Claude Code to an OpenVerpackung installation over MCP (OAuth sign-in, no token in any file) and teaches the agent how to use it.",
+  "author": {
+    "name": "OpenVerpackung",
+    "url": "https://github.com/krautdawg/openverpackung"
+  },
+  "homepage": "https://github.com/krautdawg/openverpackung/blob/main/docs/agents.md",
+  "repository": "https://github.com/krautdawg/openverpackung",
+  "license": "AGPL-3.0-only",
+  "userConfig": {
+    "instance_url": {
+      "type": "string",
+      "title": "Adresse Deiner Installation",
+      "description": "Die Adresse, unter der Deine Organisation die App betreibt, z. B. https://app.example.org (ohne /mcp).",
+      "required": true
+    }
+  }
+}

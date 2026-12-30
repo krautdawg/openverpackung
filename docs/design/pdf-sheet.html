@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light" data-mode="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Eine Seite des Systembogens 2027. Dieselben Kilogramm wie in der LUCID-Datei. Keine Einreichung.">
+  <title>Systembogen 2027, Probe</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <style>
+/* Hallmark · shape: sheet · genre: editorial · theme: custom · job: try · idea: "One stored kilogram, named by the pack or order that made it." · vibe: "austere workshop ledger, not a shop"
+ * paper: oklch(94.5% 0.008 305) · accent: oklch(42% 0.16 305) · display: Antonio · body: Literata · hero: the system sheet itself, masses in the first screen · nav: a return link · footer: one refusal line · imagery: none · signature: the three masses with comma and three decimals
+ * axes: light/display-condensed/chromatic-purple · posture: restrained · modes: light · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E4 S5 R5 V4 · weakest: E, a sheet has little chrome; the refusal line stops it reading as a receipt */
+/* Hallmark · dismissed 77 · This Systembogen is one sheet, not a six-section marketing page */
+@import url("./tokens.css");
+@import url("./base.css");
+@import url("./slip.css");
+.sheet { padding-block: var(--space-xl) var(--space-2xl); display: grid; gap: var(--space-lg); max-width: var(--sheet-w); min-width: 0; }
+.sheet section { display: flex; flex-direction: column; gap: var(--space-lg); min-height: calc(100svh - 6rem); }
+.plate {
+  background: var(--color-plate);
+  color: var(--color-plate-ink);
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-md);
+  flex: 1 1 auto;
+  min-height: 22rem;
+  align-content: end;
+}
+.plate th, .plate td, .plate caption, .plate p, .plate a { color: var(--color-plate-ink); }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#inhalt">Zum Inhalt</a>
+  <main id="inhalt" class="container sheet">
+    <section>
+    <h1>Systembogen 2027.</h1>
+    <p>Eine Lesart der gespeicherten Summe, zum Beilegen, nicht zum Einreichen.</p>
+    <p><a class="btn" href="app-report.html">Zurück zum Bericht</a></p>
+    <p class="quiet">Eine Seite, wie sie der Druck des Systembogens zeigt. Keine Rechnung.</p>
+    <article class="plate">
+      <p>Zeitraum 1. Januar 2027 bis 31. Dezember 2027. Jahresabschluss, nicht Nachtrag.</p>
+      <p>Systemkennung <span class="fill">DE0000000000001, Platzhalter</span></p>
+      <div class="table-wrap">
+        <table>
+          <caption>Masse mit Komma und drei Nachkommastellen. Dieselben Werte wie in der LUCID-Datei.</caption>
+          <thead>
+            <tr>
+              <th>Material</th>
+              <th>Code</th>
+              <th class="num">Kilogramm</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Glas</td>
+              <td>10000</td>
+              <td class="num">0,630</td>
+            </tr>
+            <tr>
+              <td>Papier</td>
+              <td>20000</td>
+              <td class="num">0,360</td>
+            </tr>
+            <tr>
+              <td>Kunststoff</td>
+              <td>50000</td>
+              <td class="num">0,018</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Keine Gebühr der Stelle. Keine Lizenz. Keine Meldung. Der Nutzer lädt die LUCID-Datei in der eigenen Sitzung hoch.</p>
+    </article>
+    </section>
+  </main>
+</body>
+</html>

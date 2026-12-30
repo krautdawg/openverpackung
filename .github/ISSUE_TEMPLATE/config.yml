@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Sicherheitslücke melden
+    url: https://github.com/krautdawg/openverpackung/security/policy
+    about: Bitte vertraulich melden, nicht als öffentliches Issue.
+  - name: Anleitung
+    url: https://github.com/krautdawg/openverpackung/blob/main/docs/anleitung.md
+    about: Es gibt noch keine öffentliche Demo. Die Anleitung nennt die Beschriftungen aus der Oberfläche.

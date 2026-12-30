@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "openverpackung": {
+      "type": "http",
+      "url": "${user_config.instance_url}/mcp"
+    }
+  }
+}

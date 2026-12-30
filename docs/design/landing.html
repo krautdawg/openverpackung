@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ein Mengenbuch: jedes Kilogramm nennt die Sendung oder die Wägung, aus der es kommt.">
+  <title>OpenVerpackung, das Kilogramm und seine Quelle</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>
+  try {
+    var m = localStorage.getItem("ov-mode");
+    if (m === "dark" || m === "light") {
+      document.documentElement.dataset.mode = m;
+      document.documentElement.dataset.theme = m;
+    }
+  } catch (e) {}
+  </script>
+  <style>
+/* Hallmark · shape: weighing slip · genre: editorial · theme: custom · job: try · idea: "One stored kilogram, named by the pack or order that made it." · vibe: "austere workshop ledger, not a shop"
+ * paper: oklch(94.5% 0.008 305) · accent: oklch(42% 0.16 305) · display: Antonio · body: Literata · hero: glass kilogram on an iron slip, headline on zinc beside it · nav: folio, year and open-row link, no button · footer: mast, wordmark over one line of links · imagery: the product built, no photographs · signature: the kilogram with the shipments under it
+ * axes: light/display-condensed/chromatic-purple · posture: committed · modes: light+dark · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V4 · weakest: H, headline and kilogram compete; the kilogram is larger and sits in the iron field */
+@import url("./tokens.css");
+@import url("./base.css");
+@import url("./slip.css");
+
+.hero { padding: var(--space-xl) 0 var(--space-lg); }
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: var(--gap-columns);
+  align-items: end;
+}
+.hero-copy { display: grid; gap: var(--space-md); justify-items: start; }
+.slip {
+  background: var(--color-field);
+  color: var(--color-field-ink);
+  padding: var(--space-lg);
+  min-height: 280px;
+  display: grid;
+  align-content: end;
+  gap: var(--space-sm);
+}
+.slip .kg {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-display);
+  letter-spacing: var(--tracking-display);
+  line-height: 0.95;
+  margin: 0;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.slip .unit { font-size: var(--text-lg); font-family: var(--font-body); font-weight: 400; }
+.slip ul { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-xs); }
+.slip li, .slip figcaption { color: var(--color-field-ink); font-size: var(--text-sm); max-width: 36ch; }
+.s-read { margin-top: var(--section-gap-s); }
+.s-open { margin-top: var(--section-gap); background: var(--color-paper-3); padding-block: var(--space-2xl); }
+.s-weigh { margin-top: var(--section-gap-l); }
+.s-lock { margin-top: var(--section-gap-l); }
+.s-limits { margin-top: var(--section-gap-l); padding-bottom: var(--space-2xl); }
+.limits { margin: 0; padding-left: var(--space-lg); display: grid; gap: var(--space-sm); max-width: 62ch; }
+.file-list { margin: var(--space-lg) 0 0; padding: 0; list-style: none; display: grid; gap: var(--space-xs); }
+.file-list li { border-top: 1px solid var(--color-rule); padding-top: var(--space-sm); }
+@media (max-width: 60rem) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .slip { min-height: 220px; }
+}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#inhalt">Zum Inhalt</a>
+  <header class="folio">
+    <a class="wordmark" href="landing.html"><img src="logo.svg" width="32" height="32" alt=""> OpenVerpackung</a>
+    <p class="quiet"><time datetime="2027">Meldejahr 2027</time></p>
+    <nav aria-label="Seite">
+      <a href="#offen">3 offene Zeilen</a>
+      <a href="app-ledger.html">Jahrbuch</a>
+      <button type="button" class="btn-quiet" data-theme-toggle>Erscheinung</button>
+    </nav>
+  </header>
+  <main id="inhalt">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1>Jedes Kilogramm nennt seine Quelle.</h1>
+          <p class="lede" lang="en">The same kilograms, in the system sheet and the LUCID file.</p>
+          <a class="btn" href="app-ledger.html">Jahr anlegen</a>
+        </div>
+        <figure class="slip on-field">
+          <p class="kg"><span class="num">0,630</span> <span class="unit">kg Glas</span></p>
+          <ul>
+            <li>#1001, zwei Gläser, 420&nbsp;g, Lieferantenblatt</li>
+            <li>#1003, ein Glas, 210&nbsp;g, Lieferantenblatt</li>
+          </ul>
+          <figcaption>Probe aus der Spezifikation. Keine Kundendaten. Code 10000.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="s-read">
+      <div class="container">
+        <h2>Zwei Dateien, eine Summe.</h2>
+        <p>Systembogen und LUCID-Datei lesen die gespeicherte Summe. Es gibt keine zweite Rechnung.</p>
+        <div class="table-wrap wide-only">
+          <table>
+            <caption>Probe 2027. Dieselben Kilogramm in beiden Lesarten.</caption>
+            <thead>
+              <tr>
+                <th>Material</th>
+                <th>Code</th>
+                <th class="num">Kilogramm</th>
+                <th class="num">Systembogen</th>
+                <th class="num">LUCID-Datei</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Glas</td>
+                <td>10000</td>
+                <td class="num">0,630</td>
+                <td class="num">0,630</td>
+                <td class="num">0,630</td>
+              </tr>
+              <tr>
+                <td>Papier</td>
+                <td>20000</td>
+                <td class="num">0,360</td>
+                <td class="num">0,360</td>
+                <td class="num">0,360</td>
+              </tr>
+              <tr>
+                <td>Kunststoff</td>
+                <td>50000</td>
+                <td class="num">0,018</td>
+                <td class="num">0,018</td>
+                <td class="num">0,018</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="narrow-only">
+          <li>Glas 10000, 0,630&nbsp;kg, beide Dateien</li>
+          <li>Papier 20000, 0,360&nbsp;kg, beide Dateien</li>
+          <li>Kunststoff 50000, 0,018&nbsp;kg, beide Dateien</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="s-open" id="offen">
+      <div class="container">
+        <h2>Diese Zeilen zählen nicht.</h2>
+        <div class="table-wrap">
+          <table>
+            <caption>Offen, bis ein Mensch entscheidet. Nicht still auf null gesetzt.</caption>
+            <thead>
+              <tr>
+                <th>Zeile</th>
+                <th>Grund</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>#1001, Becher</td>
+                <td>Quelle leer. Keine Wägung.</td>
+              </tr>
+              <tr>
+                <td>#1004</td>
+                <td>Erstattung offen.</td>
+              </tr>
+              <tr>
+                <td>#1002</td>
+                <td>Versandland FR.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="s-weigh">
+      <div class="container">
+        <h2>Die Wägung bleibt stehen.</h2>
+        <p>Eine neue Wägung kommt dazu. Gebuchte Gramm schreibt sie nicht um.</p>
+        <div class="table-wrap">
+          <table>
+            <caption>Packung KARTON-S, gültig ab 1. Januar 2027, Quelle gewogen.</caption>
+            <thead>
+              <tr>
+                <th>Teil</th>
+                <th>Code</th>
+                <th class="num">Gramm</th>
+                <th>Quelle</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Karton</td>
+                <td>20000</td>
+                <td class="num">180,000</td>
+                <td>gewogen</td>
+              </tr>
+              <tr>
+                <td>Klebeband</td>
+                <td>50000</td>
+                <td class="num">3,000</td>
+                <td>gewogen</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note"><a href="app-pack.html">Packung öffnen</a></p>
+      </div>
+    </section>
+
+    <section class="s-lock">
+      <div class="container">
+        <h2>Der Export sperrt die Zahlen.</h2>
+        <p>Hochladen tun Sie selbst. Die App reicht nichts ein.</p>
+        <div class="table-wrap">
+          <table>
+            <caption>Zwei Dateien, nach dem Export unverändert.</caption>
+            <thead>
+              <tr>
+                <th>Datei</th>
+                <th>Was sie ist</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Systembogen</td>
+                <td>Beilegen</td>
+              </tr>
+              <tr>
+                <td>LUCID-Datei</td>
+                <td>Eigener Upload</td>
+              </tr>
+              <tr>
+                <td>Danach</td>
+                <td>Unverändert</td>
+              </tr>
+              <tr>
+                <td>Nicht dabei</td>
+                <td>Keine Einreichung</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="s-limits">
+      <div class="container">
+        <h2>Vier Grenzen.</h2>
+        <div class="table-wrap">
+          <table>
+            <caption lang="en">The app does not licence packaging, register anyone, or call a pack compliant.</caption>
+            <thead>
+              <tr>
+                <th>Grenze</th>
+                <th>Was fehlt, mit Absicht</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Vertrag</td>
+                <td>Keine Systembeteiligung in der App</td>
+              </tr>
+              <tr>
+                <td>Register</td>
+                <td>Keine Registrierung bei LUCID</td>
+              </tr>
+              <tr>
+                <td>Zeichen</td>
+                <td>Keine Nummer als Nachweis</td>
+              </tr>
+              <tr>
+                <td>Preis</td>
+                <td><span class="fill" data-fill="price">Hosted price not set</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="container mast">
+    <a class="wordmark" href="landing.html">OpenVerpackung</a>
+    <p>Ein Mengenbuch für ein deutsches Unternehmen. Kein System, keine Stelle.</p>
+    <nav aria-label="Weiter">
+      <a href="app-ledger.html">Jahrbuch</a>
+      <a href="app-pack.html">Packung</a>
+      <a href="app-report.html">Bericht</a>
+      <a href="email.html">Systembrief</a>
+      <a href="mailto:killer@saas-killer.com">killer@saas-killer.com</a>
+    </nav>
+    <p class="quiet"><span class="fill" data-fill="impressum">Ladungsfähige Anschrift steht im Impressum, nicht hier.</span></p>
+  </footer>
+  <script>
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest("[data-theme-toggle]");
+    if (!b) return;
+    var root = document.documentElement;
+    var next = root.dataset.mode === "dark" ? "light" : "dark";
+    if (!root.dataset.mode && window.matchMedia("(prefers-color-scheme: dark)").matches) next = "light";
+    root.dataset.mode = next;
+    root.dataset.theme = next;
+    try { localStorage.setItem("ov-mode", next); } catch (e) {}
+  });
+  </script>
+</body>
+</html>

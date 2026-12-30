@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Jahrbuch 2027: eine Summe je Material, gelesen als Systembogen und als LUCID-Datei.">
+  <title>Jahrbuch 2027, OpenVerpackung</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>
+  try {
+    var m = localStorage.getItem("ov-mode");
+    if (m === "dark" || m === "light") {
+      document.documentElement.dataset.mode = m;
+      document.documentElement.dataset.theme = m;
+    }
+  } catch (e) {}
+  </script>
+  <style>
+/* Hallmark · shape: app screen · genre: editorial · theme: custom · job: try · idea: "One stored kilogram, named by the pack or order that made it." · vibe: "austere workshop ledger, not a shop"
+ * paper: oklch(94.5% 0.008 305) · accent: oklch(42% 0.16 305) · display: Antonio · body: Literata · screen: year ledger, system sheet and LUCID file as two readings · nav: top bar, three destinations · footer: none · imagery: none · signature: the sum with its source
+ * axes: light/display-condensed/chromatic-purple · posture: committed · modes: light+dark · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V4 · weakest: R, the state switcher is extra chrome; it stays because empty, loading and error must be reachable */
+@import url("./tokens.css");
+@import url("./base.css");
+@import url("./slip.css");
+.work { padding-block: var(--space-lg) var(--space-2xl); display: grid; gap: var(--space-lg); min-width: 0; max-width: 100%; }
+h1 { font-size: var(--text-2xl); max-width: 22ch; }
+.btn, .btn-quiet, button { min-height: var(--control-h); }
+.state { display: none; }
+#voll:target, #leer:target, #laden:target, #fehler:target { display: block; }
+body:not(:has(:target)) #voll { display: block; }
+.source { font-size: var(--text-xs); color: var(--color-ink-2); display: block; margin-top: var(--space-2xs); overflow-wrap: anywhere; }
+@media (max-width: 40rem) {
+  .dup { display: none; }
+  .banner, .note { overflow-wrap: break-word; }
+}
+.readings { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap-columns); }
+.reading { background: var(--color-paper-2); padding: var(--space-md); }
+.reading p { font-family: var(--font-display); font-weight: 700; font-size: var(--text-xl); letter-spacing: var(--tracking-display); }
+@media (max-width: 60rem) { .readings { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#inhalt">Zum Inhalt</a>
+  <header class="appbar">
+    <a class="wordmark" href="landing.html"><img src="logo.svg" width="32" height="32" alt="">OpenVerpackung</a>
+    <nav aria-label="Arbeit">
+      <a href="app-ledger.html" aria-current="page">Jahrbuch</a>
+      <a href="app-pack.html">Packung</a>
+      <a href="app-report.html">Bericht</a>
+    </nav>
+    <details class="views">
+      <summary>Ansicht</summary>
+      <a href="#voll">Voll</a>
+      <a href="#leer">Leer</a>
+      <a href="#laden">Laden</a>
+      <a href="#fehler">Fehler</a>
+    </details>
+    <button type="button" class="btn-quiet" data-theme-toggle>Erscheinung</button>
+  </header>
+  <main id="inhalt" class="container work">
+    <h1>Jahr 2027, eine Summe je Material.</h1>
+    <p class="banner">Probe aus der Spezifikation. Keine Kundendaten. Vorjahr unter 10&nbsp;Tonnen ändert den Termin, nicht die Pflicht.</p>
+
+    <div id="voll" class="state">
+      <div class="table-wrap">
+        <table>
+          <caption>Gespeicherte Summe. Systembogen und LUCID-Datei sind Lesarten, keine zweite Rechnung.</caption>
+          <thead>
+            <tr>
+              <th>Material</th>
+              <th class="code">Code</th>
+              <th class="num">Kilogramm</th>
+              <th class="num dup">Systembogen</th>
+              <th class="num dup">LUCID-Datei</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Glas <span class="source">#1001 zwei Gläser, #1003 ein Glas, Packung GLAS-250, Lieferantenblatt</span></td>
+              <td class="code">10000</td>
+              <td class="num">0,630</td>
+              <td class="num dup">0,630</td>
+              <td class="num dup">0,630</td>
+            </tr>
+            <tr>
+              <td>Papier <span class="source">Sendung #1001 und #1003, Karton KARTON-S, gewogen 180&nbsp;g</span></td>
+              <td class="code">20000</td>
+              <td class="num">0,360</td>
+              <td class="num dup">0,360</td>
+              <td class="num dup">0,360</td>
+            </tr>
+            <tr>
+              <td>Kunststoff <span class="source">Klebeband 6&nbsp;g auf zwei Sendungen, drei Deckel 12&nbsp;g</span></td>
+              <td class="code">50000</td>
+              <td class="num">0,018</td>
+              <td class="num dup">0,018</td>
+              <td class="num dup">0,018</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="warn-well">
+        <p>Drei Zeilen zählen in keiner Datei: Becher ohne Quelle, Erstattung #1004, Versandland FR auf #1002.</p>
+      </div>
+      <p class="note">2027 kennt keinen Code 60000. Der Becher zählt nicht, also fehlt 68000. Die App bietet keinen unterjährigen Meldecode an.</p>
+      <p><a class="btn" href="app-report.html">Zum Bericht</a></p>
+    </div>
+
+    <div id="leer" class="state">
+      <p>Dieses Jahr hat noch keine Buchung. Ohne Packung oder Auftrag gibt es kein Kilogramm.</p>
+      <p><a class="btn" href="app-pack.html">Packung wiegen</a></p>
+    </div>
+
+    <div id="laden" class="state" aria-busy="true">
+      <p>Die Summen werden gelesen.</p>
+      <div class="skel"></div>
+      <div class="skel"></div>
+      <div class="skel"></div>
+    </div>
+
+    <div id="fehler" class="state">
+      <div class="danger-well">
+        <p>Die Importdatei ließ sich nicht lesen. Die Summe bleibt unverändert. Import erneut versuchen, nichts wird geraten.</p>
+      </div>
+      <p><a class="btn" href="#fehler">Import erneut versuchen</a></p>
+      <p class="note">Nichts wurde gesendet. Dieser Prototyp ist noch nicht verbunden.</p>
+    </div>
+  </main>
+  <script>
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest("[data-theme-toggle]");
+    if (!b) return;
+    var root = document.documentElement;
+    var next = root.dataset.mode === "dark" ? "light" : "dark";
+    if (!root.dataset.mode && window.matchMedia("(prefers-color-scheme: dark)").matches) next = "light";
+    root.dataset.mode = next;
+    root.dataset.theme = next;
+    try { localStorage.setItem("ov-mode", next); } catch (e) {}
+  });
+  </script>
+</body>
+</html>

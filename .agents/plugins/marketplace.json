@@ -1,0 +1,14 @@
+{
+  "name": "openverpackung",
+  "metadata": {
+    "description": "OpenVerpackung: connect Claude Code to your organisation's OpenVerpackung.",
+    "url": "https://github.com/krautdawg/openverpackung"
+  },
+  "plugins": [
+    {
+      "name": "openverpackung",
+      "source": "./plugins/openverpackung",
+      "description": "Connects Claude Code to an OpenVerpackung installation over MCP (OAuth sign-in) and teaches the agent how to work in it."
+    }
+  ]
+}

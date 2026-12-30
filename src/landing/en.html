@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OpenVerpackung: Every kilogram names its source.</title>
+    <meta name="description" content="A quantity book. The same kilograms in the system sheet and the LUCID file. The app uploads nothing." />
+    <link rel="icon" href="/app/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/app/assets/landing.css" />
+  </head>
+  <body>
+    <a class="lp-skip" href="#content">Skip to content</a>
+    <div class="lp">
+      <header class="lp-band">
+        <div class="lp-brand"><img src="/app/logo.svg" alt="" />OpenVerpackung</div>
+        <h1>Every kilogram names its source.</h1>
+        <p>The app stores the sum. It does not rewrite it and it does not file it.</p>
+        <a class="lp-cta" href="/app/">Open the demo</a>
+        <a class="lp-lang" href="/?lang=de" hreflang="de" lang="de">Deutsch</a>
+      </header>
+      <main class="lp-main" id="content">
+        <section>
+          <h2>Two files, one sum.</h2>
+          <p>The same kilograms, in the system sheet and the LUCID file.</p>
+          <p>The system sheet and the LUCID file read the same stored sum. There is no second calculation.</p>
+          <ul>
+            <li>Glass 10000, 0.630 kg, both files</li>
+            <li>Paper 20000, 0.360 kg, both files</li>
+            <li>Plastic 50000, 0.018 kg, both files</li>
+          </ul>
+          <p>A probe from the specification. Not customer data.</p>
+        </section>
+        <section>
+          <h2>These rows do not count.</h2>
+          <ul>
+            <li>#1001, cup: source empty. No weighing.</li>
+            <li>#1004: refund open.</li>
+            <li>#1002: destination FR.</li>
+          </ul>
+          <p>Open until you decide. Not silently set to zero.</p>
+        </section>
+        <section>
+          <h2>The weighing stays.</h2>
+          <p>A new weighing is added. It does not rewrite booked grams.</p>
+          <p><a href="/app/packungen">Packs</a>, <a href="/app/auftraege">Orders</a>, <a href="/app/mengen">Quantities</a>, <a href="/app/meldungen">Reports</a>, <a href="/app/offen">Open points</a>, <a href="/app/termine">Deadlines</a>.</p>
+        </section>
+        <section>
+          <h2>What the app does not do.</h2>
+          <p>The app does not license, register, or declare a pack compliant. It does not upload the file to LUCID or to a system.</p>
+        </section>
+        <section>
+          <h2>Run it yourself</h2>
+          <p>The source is AGPL-3.0. You run the app on your own server.</p>
+        </section>
+        <section>
+          <h2>Hosted</h2>
+          <!--interest--><p>A hosted edition is not set up. There is no price here. <a href="%CONTACT_URL%">Register interest</a></p>
+          %INTEREST_NOTE%<!--/interest-->
+          <!--signup--><p>We run the app for you. Price and period are on the sign-up page, not here. <a href="%CONTACT_URL%">Ask a question</a></p>
+          <a class="lp-cta" href="%HOSTED_SIGNUP_URL%">Create an account</a><!--/signup-->
+        </section>
+        <footer class="lp-foot">%FOOTER%</footer>
+      </main>
+    </div>
+  </body>
+</html>

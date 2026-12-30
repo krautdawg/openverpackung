@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Eine Wägung trägt Gramm, Datum und Quelle. Eine neue Zeile überschreibt die alte nicht.">
+  <title>Packung wiegen, OpenVerpackung</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>
+  try {
+    var m = localStorage.getItem("ov-mode");
+    if (m === "dark" || m === "light") {
+      document.documentElement.dataset.mode = m;
+      document.documentElement.dataset.theme = m;
+    }
+  } catch (e) {}
+  </script>
+  <style>
+/* Hallmark · shape: app screen · genre: editorial · theme: custom · job: try · idea: "One stored kilogram, named by the pack or order that made it." · vibe: "austere workshop ledger, not a shop"
+ * paper: oklch(94.5% 0.008 305) · accent: oklch(42% 0.16 305) · display: Antonio · body: Literata · screen: weighed pack, grams date and source, add not overwrite · nav: top bar, three destinations · footer: none · imagery: none · signature: the gram line that stays
+ * axes: light/display-condensed/chromatic-purple · posture: committed · modes: light+dark · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V4 · weakest: E, the add form posts nowhere; the note says so instead of inventing a save */
+@import url("./tokens.css");
+@import url("./base.css");
+@import url("./slip.css");
+.work { padding-block: var(--space-lg) var(--space-2xl); display: grid; gap: var(--space-lg); min-width: 0; max-width: 100%; }
+h1 { font-size: var(--text-2xl); max-width: 22ch; }
+.btn, .btn-quiet, button { min-height: var(--control-h); }
+input, select { min-height: var(--control-h); }
+.state { display: none; }
+#voll:target, #leer:target, #laden:target, #fehler:target { display: block; }
+body:not(:has(:target)) #voll { display: block; }
+.form-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-md); align-items: end; }
+@media (max-width: 60rem) { .form-grid { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#inhalt">Zum Inhalt</a>
+  <header class="appbar">
+    <a class="wordmark" href="landing.html"><img src="logo.svg" width="32" height="32" alt="">OpenVerpackung</a>
+    <nav aria-label="Arbeit">
+      <a href="app-ledger.html">Jahrbuch</a>
+      <a href="app-pack.html" aria-current="page">Packung</a>
+      <a href="app-report.html">Bericht</a>
+    </nav>
+    <details class="views">
+      <summary>Ansicht</summary>
+      <a href="#voll">Voll</a>
+      <a href="#leer">Leer</a>
+      <a href="#laden">Laden</a>
+      <a href="#fehler">Fehler</a>
+    </details>
+    <button type="button" class="btn-quiet" data-theme-toggle>Erscheinung</button>
+  </header>
+  <main id="inhalt" class="container work">
+    <h1>Gramm, Datum, Quelle. Hinzufügen, nicht überschreiben.</h1>
+
+    <div id="voll" class="state">
+      <p class="banner">Probe. Packung KARTON-S. Eine spätere Zeile hängt sich an. Sie schreibt 180,000&nbsp;g nicht um.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>Stehende Wägungen. Gebuchte Sendungen behalten diese Gramm.</caption>
+          <thead>
+            <tr>
+              <th>Teil</th>
+              <th class="num">Gramm</th>
+              <th>Datum</th>
+              <th>Quelle</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Karton</td>
+              <td class="num">180,000</td>
+              <td><time datetime="2027-01-01">1. Januar 2027</time></td>
+              <td>gewogen</td>
+            </tr>
+            <tr>
+              <td>Klebeband</td>
+              <td class="num">3,000</td>
+              <td><time datetime="2027-01-01">1. Januar 2027</time></td>
+              <td>gewogen</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <form data-endpoint="" action="#voll" method="post">
+        <div class="form-grid">
+          <label>Teil
+            <input name="component" required autocomplete="off" value="">
+          </label>
+          <label>Gramm
+            <input name="grams" inputmode="decimal" required placeholder="0,000">
+          </label>
+          <label>Datum
+            <input name="valid_from" type="date" required value="2027-06-01">
+          </label>
+          <label>Quelle
+            <select name="source" required>
+              <option value="weighed">gewogen</option>
+              <option value="supplier-sheet">Lieferantenblatt</option>
+            </select>
+          </label>
+        </div>
+        <p><button type="submit">Wägung hinzufügen</button></p>
+        <p class="note">Nichts wurde gesendet. Dieses Formular ist noch nicht verbunden. Eine leere Quelle kann nicht zählen.</p>
+      </form>
+    </div>
+
+    <div id="leer" class="state">
+      <p>Noch keine Packung. Ohne Gramm und Quelle bleibt die Zeile offen.</p>
+      <p><a class="btn" href="#voll">Erste Wägung eintragen</a></p>
+    </div>
+
+    <div id="laden" class="state" aria-busy="true">
+      <p>Die Packung wird gelesen.</p>
+      <div class="skel"></div>
+      <div class="skel"></div>
+    </div>
+
+    <div id="fehler" class="state">
+      <div class="danger-well">
+        <p>Das Blatt nennt 12,500&nbsp;g ohne Quelle. Die Zeile bleibt offen. Nichts wird als Wägung übernommen.</p>
+      </div>
+      <p><a class="btn" href="#voll">Quelle nachtragen</a></p>
+    </div>
+  </main>
+  <script>
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest("[data-theme-toggle]");
+    if (!b) return;
+    var root = document.documentElement;
+    var next = root.dataset.mode === "dark" ? "light" : "dark";
+    if (!root.dataset.mode && window.matchMedia("(prefers-color-scheme: dark)").matches) next = "light";
+    root.dataset.mode = next;
+    root.dataset.theme = next;
+    try { localStorage.setItem("ov-mode", next); } catch (e) {}
+  });
+  </script>
+</body>
+</html>

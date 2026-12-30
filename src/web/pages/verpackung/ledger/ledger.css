@@ -1,0 +1,6 @@
+.ledger-source { display: block; margin-top: var(--s-1); color: var(--ink-2); font-size: var(--text-xs); font-weight: 400; }
+.ledger-code { font-variant-numeric: tabular-nums; }
+.ledger-forms { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--s-4); margin-top: var(--s-6); }
+.ledger-point { padding: var(--s-4) 0; border-bottom: 1px solid var(--line); }
+.ledger-point h2 { font-size: var(--text-lg); }
+@media (max-width: 40rem) { .ledger-dup { display: none; } }

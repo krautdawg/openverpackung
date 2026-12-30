@@ -1,0 +1,41 @@
+/* Placeholder landing page of the chassis, served at "/" by src/server/landing.ts and built by Vite to
+   /app/assets/landing.css on the app's tokens. A product replaces de.html, en.html and this file with its own design.
+   One move: the app's rail as the page's band (left on wide screens, on top on phones), carrying the one action. */
+@import '../web/styles/tokens.css';
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--ink); font-family: var(--font-text); font-size: var(--text-md); line-height: var(--leading); }
+a { color: inherit; text-underline-offset: 0.2em; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+h1, h2 { font-family: var(--font-display); line-height: 1.08; letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+.lp-skip { position: absolute; left: var(--s-2); top: -100px; background: var(--surface); padding: var(--s-3) var(--s-4); }
+.lp-skip:focus { top: var(--s-2); }
+
+.lp { min-height: 100vh; display: grid; }
+.lp-band { background: var(--rail); color: var(--rail-ink); padding: var(--s-6) var(--s-5); display: flex; flex-direction: column; gap: var(--s-5); }
+.lp-brand { display: flex; align-items: center; gap: var(--s-3); font-weight: 700; font-size: var(--text-lg); }
+.lp-brand img { width: 32px; height: 32px; }
+.lp-band h1 { font-size: var(--text-2xl); }
+.lp-band p { color: var(--rail-ink-muted); max-width: 40ch; }
+.lp-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 var(--s-5); background: var(--accent); color: var(--accent-ink); border-radius: var(--radius); font-weight: 700; text-decoration: none; align-self: flex-start; transition: background var(--t-fast) var(--ease); }
+.lp-cta:hover { background: var(--accent-hover); }
+.lp-lang { color: var(--rail-ink-muted); font-size: var(--text-sm); display: inline-flex; align-items: center; min-height: 44px; align-self: flex-start; }
+.lp-lang:hover { color: var(--rail-ink); }
+/* On the dark band the accent focus ring is too faint; the band's own ink carries it. */
+.lp-band :focus-visible { outline-color: var(--rail-ink); }
+
+.lp-main { padding: var(--s-6) var(--s-5); max-width: 68ch; display: flex; flex-direction: column; gap: var(--s-6); }
+.lp-main section { border-top: 1px solid var(--line); padding-top: var(--s-4); display: flex; flex-direction: column; gap: var(--s-2); }
+.lp-main h2 { font-size: var(--text-lg); }
+.lp-main p { color: var(--ink-2); }
+.lp-price-note { font-size: var(--text-sm); }
+.lp-foot { color: var(--ink-3); font-size: var(--text-sm); display: flex; flex-direction: column; gap: var(--s-2); }
+.lp-foot nav { display: flex; flex-wrap: wrap; gap: var(--s-4); }
+
+@media (min-width: 64rem) {
+  .lp { grid-template-columns: minmax(20rem, 28rem) 1fr; }
+  .lp-band { padding: var(--s-8) var(--s-7); justify-content: center; position: sticky; top: 0; height: 100vh; }
+  .lp-main { padding: var(--s-8) var(--s-7); justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { .lp-cta { transition: none; } }

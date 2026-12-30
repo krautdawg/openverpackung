@@ -1,0 +1,22 @@
+# OpenVerpackung
+
+> Open-source web app (AGPL-3.0-only) for a small seller in Germany who keeps packaging quantities. It weighs a pack, reads an order list, and writes the same rounded kilograms into a system sheet and a LUCID file. The user uploads the file. It does not license packaging, register anyone, file a report, or make a pack compliant. Working name. Not published. No hosted price. No public demo.
+
+The planned repository is https://github.com/krautdawg/openverpackung. It is not created yet, so the raw links below answer 404 until Tim publishes the repository.
+
+## Guides
+
+- [Anleitung (Deutsch)](https://raw.githubusercontent.com/krautdawg/openverpackung/main/docs/anleitung.md): the whole German user guide, with the labels from the interface, the terms, and the limits
+- [User guide (English)](https://raw.githubusercontent.com/krautdawg/openverpackung/main/docs/guide.md): the same guide in English, with the English labels
+
+## For AI assistants
+
+- [Connecting agents (MCP)](https://raw.githubusercontent.com/krautdawg/openverpackung/main/docs/agents.md): how to connect a client, and what it may not do
+- [Tools of the MCP server](https://raw.githubusercontent.com/krautdawg/openverpackung/main/docs/tools.md): every operation an assistant can call, generated from the code
+- [Skill](https://raw.githubusercontent.com/krautdawg/openverpackung/main/plugins/openverpackung/skills/openverpackung/SKILL.md): how an agent works with OpenVerpackung
+
+## Optional
+
+- [README](https://raw.githubusercontent.com/krautdawg/openverpackung/main/README.md): what the app does, and how to install it
+- [Operations](https://raw.githubusercontent.com/krautdawg/openverpackung/main/docs/operations.md): install, backup, restore (German)
+- [Rules for changes to the code](https://raw.githubusercontent.com/krautdawg/openverpackung/main/AGENTS.md): for contributors

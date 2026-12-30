@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light" data-mode="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Systembrief: Jahr 2027 ist eingefroren. Die Summen sind gleich. Hochladen tut der Nutzer.">
+  <title>Systembrief, Jahr 2027 ist eingefroren</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <style>
+/* Hallmark · shape: letter · genre: editorial · theme: custom · job: try · idea: "One stored kilogram, named by the pack or order that made it." · vibe: "austere workshop ledger, not a shop"
+ * paper: oklch(94.5% 0.008 305) · accent: oklch(42% 0.16 305) · display: Antonio · body: Literata · hero: the frozen-year letter, figures beside the sentence · nav: none, a return link · footer: one line, no columns · imagery: none · signature: the lock sentence
+ * axes: light/display-condensed/chromatic-purple · posture: restrained · modes: light · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R5 V4 · weakest: V, a letter is quieter than the slip; the lock sentence keeps it from being a generic receipt */
+/* Hallmark · dismissed 77 · This message is one filing letter, not a six-section marketing page */
+@import url("./tokens.css");
+@import url("./base.css");
+@import url("./slip.css");
+.letter { padding-block: var(--space-xl) var(--space-2xl); display: grid; gap: var(--space-lg); min-width: 0; }
+.letter h1 { max-width: none; }
+.letter section { display: flex; flex-direction: column; gap: var(--space-lg); min-height: calc(100svh - 6rem); }
+.letter .plate { flex: 1 1 auto; min-height: 18rem; background: var(--color-field); color: var(--color-field-ink); padding: var(--space-lg); display: grid; align-content: end; gap: var(--space-md); }
+.letter .plate th, .letter .plate td, .letter .plate caption, .letter .plate p, .letter .plate a { color: var(--color-field-ink); }
+.letter .plate :focus-visible { outline-color: var(--color-focus-on-inverse); }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#inhalt">Zum Inhalt</a>
+  <main id="inhalt" class="container letter">
+    <section>
+      <h1>Jahr 2027 ist eingefroren.</h1>
+      <p>Die Summen sind gleich. Hochladen tun Sie selbst.</p>
+      <p><a class="btn" href="pdf-sheet.html">Systembogen ansehen</a></p>
+      <p class="banner">Muster einer System-E-Mail. Nichts wurde versendet.</p>
+      <p class="quiet">An die hinterlegte Adresse des Unternehmens</p>
+      <p lang="en">You upload the file. This message is not a filing receipt.</p>
+      <div class="plate">
+      <div class="table-wrap">
+        <table>
+          <caption>Dieselben Kilogramm wie im Jahrbuch. Probe, keine Kundendaten.</caption>
+          <thead>
+            <tr>
+              <th>Material</th>
+              <th>Code</th>
+              <th class="num">Kilogramm</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Glas</td>
+              <td>10000</td>
+              <td class="num">0,630</td>
+            </tr>
+            <tr>
+              <td>Papier</td>
+              <td>20000</td>
+              <td class="num">0,360</td>
+            </tr>
+            <tr>
+              <td>Kunststoff</td>
+              <td>50000</td>
+              <td class="num">0,018</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Die LUCID-Datei liegt daneben, HJM1, Verpackungsart V. Die App hat sie nicht eingereicht.</p>
+      <p>Keine Systembeteiligung, keine Registrierung, kein Zeichen für Konformität.</p>
+      <p><a href="app-report.html">Zurück zum Bericht</a></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

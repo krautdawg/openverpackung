@@ -1,0 +1,289 @@
+/* OpenVerpackung tokens. Chassis names, not chassis colours.
+   Anchor hue 305 (plum ink), committed iron field, restrained plum signal.
+   Light contrast, computed 2026-12-29 from these oklch values:
+   ink/paper 14.81:1 · ink-2/paper 8.57:1 · muted/paper 7.24:1 · muted/surface 7.80:1
+   accent-ink/accent 8.39:1 · focus/paper 6.75:1 · focus/surface 7.27:1
+   line-strong/surface 4.47:1 · field-ink/field 13.12:1 · rail-ink/rail 13.87:1
+   rail-ink-muted/rail 8.24:1 · plate-ink/plate 16.67:1 · demo-ink/demo 12.83:1
+   Dark contrast:
+   ink/paper 16.26:1 · ink-2/paper 11.09:1 · muted/paper 8.39:1 · muted/surface 7.98:1
+   accent-ink/accent 5.34:1 · focus/paper 3.79:1 · focus/surface 3.60:1
+   line-strong/surface 3.79:1 · field-ink/field 12.31:1
+   focus-on-inverse/field 10.75:1 light, 9.99:1 dark
+   Accent on dark paper (button edge) 3.33:1. Hairline --line is not a control boundary. */
+
+@font-face {
+  font-family: Antonio;
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./fonts/antonio-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: Literata;
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("./fonts/literata-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: Besley;
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./fonts/besley-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  color-scheme: light dark;
+
+  --color-paper: oklch(94.5% 0.008 305);
+  --color-paper-2: oklch(97% 0.006 305);
+  --color-paper-3: oklch(90% 0.012 305);
+  --color-ink: oklch(22% 0.03 305);
+  --color-ink-2: oklch(38% 0.022 305);
+  --color-muted: oklch(42% 0.02 305);
+  --color-rule: oklch(80% 0.012 305);
+  --color-rule-strong: oklch(55% 0.02 305);
+  --color-accent: oklch(42% 0.16 305);
+  --color-accent-ink: oklch(97% 0.012 305);
+  --color-accent-hover: oklch(38% 0.16 305);
+  --color-accent-soft: oklch(92% 0.03 305);
+  --color-focus: oklch(46% 0.2 305);
+  --color-field: oklch(26% 0.035 305);
+  --color-field-ink: oklch(94% 0.012 305);
+  --color-field-ink-muted: oklch(78% 0.02 305);
+  --color-field-raised: oklch(30% 0.03 305);
+  --color-focus-on-inverse: oklch(88% 0.06 305);
+  --color-plate: oklch(98.5% 0.006 305);
+  --color-plate-ink: oklch(22% 0.03 305);
+  --color-scrim: oklch(22% 0.03 305 / 0.4);
+  --color-ok: oklch(40% 0.08 165);
+  --color-ok-soft: oklch(92% 0.02 165);
+  --color-warn: oklch(40% 0.09 75);
+  --color-warn-soft: oklch(93% 0.03 75);
+  --color-danger: oklch(44% 0.14 25);
+  --color-danger-soft: oklch(93% 0.025 25);
+  --color-error: var(--color-danger);
+  --color-success: var(--color-ok);
+  --color-demo: oklch(90% 0.03 305);
+  --color-demo-ink: oklch(22% 0.03 305);
+  /* Chassis material-line names. Values are not the chassis court hexes, and the UI does not use them as a legend. */
+  --color-court-blau: oklch(46% 0.07 250);
+  --color-court-gruen: oklch(44% 0.06 155);
+  --color-court-rot: oklch(46% 0.1 20);
+  --color-court-gelb: oklch(48% 0.07 95);
+  --color-court-orange: oklch(50% 0.08 55);
+  --color-court-tuerkis: oklch(46% 0.06 185);
+  --color-court-grau: oklch(48% 0.02 305);
+  --color-court-schwarz: oklch(28% 0.03 305);
+
+  --ground: var(--color-paper);
+  --surface: var(--color-paper-2);
+  --surface-sunk: var(--color-paper-3);
+  --rail: var(--color-field);
+  --rail-raised: var(--color-field-raised);
+  --rail-ink: var(--color-field-ink);
+  --rail-ink-muted: var(--color-field-ink-muted);
+  --ink: var(--color-ink);
+  --ink-2: var(--color-ink-2);
+  --ink-3: var(--color-muted);
+  --ink-inverse: var(--color-field-ink);
+  --ink-inverse-2: var(--color-field-ink-muted);
+  --line: var(--color-rule);
+  --line-strong: var(--color-rule-strong);
+  --scrim: var(--color-scrim);
+  --plate: var(--color-plate);
+  --plate-ink: var(--color-plate-ink);
+  --accent: var(--color-accent);
+  --accent-hover: var(--color-accent-hover);
+  --accent-ink: var(--color-accent-ink);
+  --accent-soft: var(--color-accent-soft);
+  --focus: var(--color-focus);
+  --focus-on-inverse: var(--color-focus-on-inverse);
+  --ok: var(--color-ok);
+  --ok-soft: var(--color-ok-soft);
+  --warn: var(--color-warn);
+  --warn-soft: var(--color-warn-soft);
+  --danger: var(--color-danger);
+  --danger-soft: var(--color-danger-soft);
+  --demo: var(--color-demo);
+  --demo-ink: var(--color-demo-ink);
+  --court-blau: var(--color-court-blau);
+  --court-gruen: var(--color-court-gruen);
+  --court-rot: var(--color-court-rot);
+  --court-gelb: var(--color-court-gelb);
+  --court-orange: var(--color-court-orange);
+  --court-tuerkis: var(--color-court-tuerkis);
+  --court-grau: var(--color-court-grau);
+  --court-schwarz: var(--color-court-schwarz);
+
+  --font-display: Antonio, "Arial Narrow", sans-serif;
+  --font-body: Literata, Palatino, "Palatino Linotype", serif;
+  --font-text: var(--font-body);
+  --font-outlier: Besley, Palatino, serif;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5625rem;
+  --text-2xl: clamp(2rem, 1.25rem + 2.4vw, 2.875rem);
+  --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.25rem);
+  --text-display: clamp(2.75rem, 4.2vw + 0.6rem, 4.5rem);
+  --text-section: clamp(2rem, 2.2vw + 1rem, 3.25rem);
+  --text-title: clamp(1.25rem, 0.6vw + 0.9rem, 1.5rem);
+  --text-lead: 1.125rem;
+  --leading: 1.55;
+  --tracking-display: -0.01em;
+
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 144px;
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+  --t-fast: 150ms;
+  --t-med: 220ms;
+
+  --container: 1440px;
+  --gutter: 64px;
+  --gap-columns: 32px;
+  --section-gap-s: 120px;
+  --section-gap: 144px;
+  --section-gap-l: 176px;
+  --radius: 4px;
+  --radius-card: 4px;
+  --radius-pill: 4px;
+  --rule-hair: 1px;
+  --shadow-card: none;
+  --control-h: 36px;
+  --control-h-market: 48px;
+  --rail-w: 240px;
+  --rail-w-collapsed: 64px;
+  --sheet-w: min(720px, 100%);
+  --shadow-sheet: none;
+  --shadow-pop: none;
+
+  --z-base: 1;
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-sticky-nav: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+}
+
+:root[data-theme="dark"],
+:root[data-mode="dark"] {
+  color-scheme: dark;
+  --color-paper: oklch(16% 0.012 305);
+  --color-paper-2: oklch(19% 0.012 305);
+  --color-paper-3: oklch(22% 0.014 305);
+  --color-ink: oklch(94% 0.01 305);
+  --color-ink-2: oklch(82% 0.014 305);
+  --color-muted: oklch(74% 0.016 305);
+  --color-rule: oklch(32% 0.014 305);
+  --color-rule-strong: oklch(55% 0.02 305);
+  --color-accent: oklch(52% 0.13 305);
+  --color-accent-ink: oklch(97% 0.012 305);
+  --color-accent-hover: oklch(58% 0.12 305);
+  --color-accent-soft: oklch(28% 0.04 305);
+  --color-focus: oklch(56% 0.2 305);
+  --color-field: oklch(28% 0.03 305);
+  --color-field-ink: oklch(94% 0.012 305);
+  --color-field-ink-muted: oklch(78% 0.018 305);
+  --color-field-raised: oklch(32% 0.028 305);
+  --color-focus-on-inverse: oklch(88% 0.08 305);
+  --color-scrim: oklch(12% 0.012 305 / 0.62);
+  --color-ok: oklch(74% 0.07 165);
+  --color-ok-soft: oklch(26% 0.03 165);
+  --color-warn: oklch(78% 0.08 75);
+  --color-warn-soft: oklch(28% 0.03 75);
+  --color-danger: oklch(74% 0.1 25);
+  --color-danger-soft: oklch(28% 0.04 25);
+  --color-demo: oklch(30% 0.04 305);
+  --color-demo-ink: oklch(94% 0.01 305);
+  --color-court-blau: oklch(72% 0.06 250);
+  --color-court-gruen: oklch(74% 0.05 155);
+  --color-court-rot: oklch(74% 0.08 20);
+  --color-court-gelb: oklch(78% 0.06 95);
+  --color-court-orange: oklch(76% 0.07 55);
+  --color-court-tuerkis: oklch(74% 0.05 185);
+  --color-court-grau: oklch(74% 0.016 305);
+  --color-court-schwarz: oklch(88% 0.012 305);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-mode]):not([data-theme]) {
+    color-scheme: dark;
+    --color-paper: oklch(16% 0.012 305);
+    --color-paper-2: oklch(19% 0.012 305);
+    --color-paper-3: oklch(22% 0.014 305);
+    --color-ink: oklch(94% 0.01 305);
+    --color-ink-2: oklch(82% 0.014 305);
+    --color-muted: oklch(74% 0.016 305);
+    --color-rule: oklch(32% 0.014 305);
+    --color-rule-strong: oklch(55% 0.02 305);
+    --color-accent: oklch(52% 0.13 305);
+    --color-accent-ink: oklch(97% 0.012 305);
+    --color-accent-hover: oklch(58% 0.12 305);
+    --color-accent-soft: oklch(28% 0.04 305);
+    --color-focus: oklch(56% 0.2 305);
+    --color-field: oklch(28% 0.03 305);
+    --color-field-ink: oklch(94% 0.012 305);
+    --color-field-ink-muted: oklch(78% 0.018 305);
+    --color-field-raised: oklch(32% 0.028 305);
+    --color-focus-on-inverse: oklch(88% 0.08 305);
+    --color-scrim: oklch(12% 0.012 305 / 0.62);
+    --color-ok: oklch(74% 0.07 165);
+    --color-ok-soft: oklch(26% 0.03 165);
+    --color-warn: oklch(78% 0.08 75);
+    --color-warn-soft: oklch(28% 0.03 75);
+    --color-danger: oklch(74% 0.1 25);
+    --color-danger-soft: oklch(28% 0.04 25);
+    --color-demo: oklch(30% 0.04 305);
+    --color-demo-ink: oklch(94% 0.01 305);
+    --color-court-blau: oklch(72% 0.06 250);
+    --color-court-gruen: oklch(74% 0.05 155);
+    --color-court-rot: oklch(74% 0.08 20);
+    --color-court-gelb: oklch(78% 0.06 95);
+    --color-court-orange: oklch(76% 0.07 55);
+    --color-court-tuerkis: oklch(74% 0.05 185);
+    --color-court-grau: oklch(74% 0.016 305);
+    --color-court-schwarz: oklch(88% 0.012 305);
+  }
+}
+
+@media print {
+  :root, :root[data-theme], :root[data-mode] { color-scheme: light; }
+}
+
+@media (pointer: coarse) {
+  :root { --control-h: 44px; }
+}

@@ -1,0 +1,96 @@
+/* Brand tokens: colours and fonts. Everything else references these.
+   To rebrand a product, change this file and src/shared/brand.ts (name, logo, theme colour), nothing else.
+   Colours are the hex of docs/design/tokens.css (hue 305). One --accent is both text on paper and a fill under --accent-ink.
+   The design dark plum is too pale for that pair, so the dark fill uses the design focus-on-inverse and the light ink as accent-ink.
+   Two themes, one set of names: light-dark(light, dark) picks the value from color-scheme, which follows the system
+   and can be forced with data-theme="light|dark" on <html>. The build lowers light-dark() for older browsers.
+   Printing is always light. A product gives every colour both values; tokens.test.ts checks the contrast of each theme. */
+@import '@fontsource-variable/source-sans-3';
+@import '@fontsource/barlow-semi-condensed/600.css';
+
+:root {
+  color-scheme: light dark;
+
+  /* Surfaces. Hex from docs/design/tokens.css. */
+  --ground: light-dark(#eeebf1, #0e0c11);
+  --surface: light-dark(#f6f4f8, #151218);
+  --surface-sunk: light-dark(#e0dce5, #1c1920);
+  --rail: light-dark(#282032, #2c2535);            /* keep in step with BRAND.themeColor */
+  --rail-raised: light-dark(#312a3a, #362f3f);
+  --rail-ink: #ede9f2;
+  --rail-ink-muted: light-dark(#bab4c2, #bab5c1);
+  --ink: light-dark(#1e1726, #edeaf1);
+  --ink-2: light-dark(#45404c, #c6c2cc);
+  --ink-3: light-dark(#4f4a56, #ada8b3);
+  --ink-inverse: light-dark(#ede9f2, #1e1726);
+  --ink-inverse-2: light-dark(#bab4c2, #45404c);
+  --line: light-dark(#bfbcc4, #343139);
+  --line-strong: #746f7b;
+  --scrim: light-dark(rgb(30 23 38 / 0.4), rgb(12 10 16 / 0.62));
+  --plate: #fbf9fd;
+  --plate-ink: #1e1726;
+  --accent: light-dark(#622c91, #e4cbff);
+  --accent-hover: light-dark(#571f84, #ede9f2);
+  --accent-ink: light-dark(#f7f3fc, #1e1726);
+  --accent-soft: light-dark(#e9e0f5, #2d2439);
+  --focus: light-dark(#7328ae, #e4cbff);
+  --focus-on-inverse: light-dark(#e0cef8, #7328ae);
+  --ok: light-dark(#0a553d, #80b9a0);
+  --ok-soft: light-dark(#d9e9e1, #152920);
+  --warn: light-dark(#633f00, #d6b17d);
+  --warn-soft: light-dark(#f4e6d2, #322718);
+  --danger: light-dark(#902828, #e3928b);
+  --danger-soft: light-dark(#f8e2df, #3a211f);
+  --demo: light-dark(#e2d9ee, #32293e);
+  --demo-ink: light-dark(#1e1726, #edeaf1);
+  --court-blau: light-dark(#385b7e, #88a8c9);
+  --court-gruen: light-dark(#365c44, #93b59d);
+  --court-rot: light-dark(#873e40, #d99796);
+  --court-gelb: light-dark(#6a5d2c, #c3b88c);
+  --court-orange: light-dark(#865634, #d5a687);
+  --court-tuerkis: light-dark(#2b635c, #87b6af);
+  --court-grau: light-dark(#605b67, #ada8b3);
+  --court-schwarz: light-dark(#2c2535, #d9d6de);
+
+  /* Type */
+  --font-text: 'Source Sans 3 Variable', 'Source Sans 3', system-ui, sans-serif;
+  --font-display: 'Barlow Semi Condensed', 'Source Sans 3 Variable', sans-serif;
+  --text-xs: 0.8125rem;   /* 13px meta, table headers */
+  --text-sm: 0.875rem;    /* 14px dense tables */
+  --text-md: 0.9375rem;   /* 15px body */
+  --text-lg: 1.125rem;    /* 18px */
+  --text-xl: 1.375rem;    /* 22px section heads */
+  --text-2xl: clamp(2rem, 1.25rem + 2.4vw, 2.875rem);  /* page titles: 32px on phones, ~46px on desktop */
+  --leading: 1.55;
+
+  /* Space: 8px grid, 4px half step */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+
+  --radius: 4px;
+  --control-h: 36px;
+  --rail-w: 240px;
+  --rail-w-collapsed: 64px;
+  --sheet-w: min(520px, 100vw);
+  --shadow-sheet: -12px 0 32px light-dark(rgb(20 32 46 / 0.12), rgb(0 0 0 / 0.5)), 0 0 0 1px light-dark(transparent, #343139); /* dark: a hairline carries the edge */
+  --shadow-pop: 0 12px 32px light-dark(rgb(20 32 46 / 0.18), rgb(0 0 0 / 0.55)), 0 0 0 1px light-dark(transparent, #343139);
+
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --t-fast: 150ms;
+  --t-med: 220ms;
+}
+
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+/* Paper stays paper: prints use the light values whatever the screen shows. */
+@media print { :root, :root[data-theme] { color-scheme: light; } }
+
+@media (pointer: coarse) {
+  :root { --control-h: 44px; }
+}
