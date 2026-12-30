@@ -1,8 +1,6 @@
 # OpenVerpackung
 
-> Open-source web app (AGPL-3.0-only) for a small seller in Germany who keeps packaging quantities. It weighs a pack, reads an order list, and writes the same rounded kilograms into a system sheet and a LUCID file. The user uploads the file. It does not license packaging, register anyone, file a report, or make a pack compliant. Working name. Not published. No hosted price. No public demo.
-
-The planned repository is https://github.com/krautdawg/openverpackung. It is not created yet, so the raw links below answer 404 until Tim publishes the repository.
+> Open-source web app (AGPL-3.0-only) for a small seller in Germany who keeps packaging quantities. It weighs a pack, reads an order list, and writes the same rounded kilograms into a system sheet and a LUCID file. The user uploads the file. It does not license packaging, register anyone, file a report, or make a pack compliant.
 
 ## Guides
 

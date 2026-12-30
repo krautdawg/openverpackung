@@ -4,8 +4,6 @@ Mengenrechnung für einen kleinen Versand in Deutschland: Packungen wiegen, Auft
 
 **[Anleitung](docs/anleitung.md)** · **[User guide](docs/guide.md)** · **[Betrieb](docs/operations.md)** · **[Mitmachen, Fehler melden](CONTRIBUTING.md)**
 
-> OpenVerpackung ist ein Arbeitsname und noch nicht veröffentlicht.
-
 ## Was die App macht
 
 - **Packung wiegen.** Produkt- und Versandpackung, Bestandteil, Materialcode des Jahres, Gewicht aus der Waage oder vom Lieferantenblatt. Ein neues Gewicht ist eine neue Zeile.
@@ -28,8 +26,6 @@ claude mcp add --transport http openverpackung https://<deine-instanz>/mcp
 Für Claude Code gibt es ein Plugin: [plugins/openverpackung/README.md](plugins/openverpackung/README.md).
 
 ## Selbst betreiben
-
-Die geplante Adresse ist https://github.com/krautdawg/openverpackung. Das Repository ist noch nicht angelegt, und es gibt keinen gehosteten Preis.
 
 ```sh
 git clone https://github.com/krautdawg/openverpackung && cd openverpackung
@@ -68,7 +64,7 @@ Starte immer nur eine Testsuite auf einmal. Regeln im Code: [AGENTS.md](AGENTS.m
 
 ## English
 
-OpenVerpackung is an open-source web app for a small seller in Germany who has to report packaging quantities. You weigh a pack, import orders, read one rounded sum per material, and export the same figure as a sheet and as XML. You upload the XML yourself. The app does not license packaging, does not register anyone, and does not make a pack compliant. Version 1 does not write the intra-year file. That code is valid in the schema. The app refuses it as a limit of this version, not as a schema error. OpenVerpackung is a working name. Nothing has been published yet, and there is no hosted price. [User guide](docs/guide.md) · [Connecting agents](docs/agents.md#english)
+OpenVerpackung is an open-source web app for a small seller in Germany who has to report packaging quantities. You weigh a pack, import orders, read one rounded sum per material, and export the same figure as a sheet and as XML. You upload the XML yourself. The app does not license packaging, does not register anyone, and does not make a pack compliant. Version 1 does not write the intra-year file. That code is valid in the schema. The app refuses it as a limit of this version, not as a schema error. [User guide](docs/guide.md) · [Connecting agents](docs/agents.md#english)
 
 ## Lizenz
 

@@ -4,7 +4,7 @@ Sicherheitslücken bitte **nicht** als Issue melden, sondern wie in [SECURITY.md
 
 ## Du nutzt OpenVerpackung
 
-Schreib ein [Issue](https://github.com/krautdawg/openverpackung/issues/new/choose): was nicht klappt, was fehlt. Du musst nichts programmieren können. Die Formulare fragen: „Wie hast Du uns gefunden, und was nutzt Du heute?“ Das Repository ist noch nicht angelegt.
+Schreib ein [Issue](https://github.com/krautdawg/openverpackung/issues/new/choose): was nicht klappt, was fehlt. Du musst nichts programmieren können. Die Formulare fragen: „Wie hast Du uns gefunden, und was nutzt Du heute?“
 
 Bitte poste keine echten Namen, Daten oder Zugangsdaten, auch nicht in Screenshots. Kundenzeilen gehören nicht in ein Issue.
 

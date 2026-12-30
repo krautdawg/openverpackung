@@ -2,8 +2,6 @@
 
 Connects Claude Code to an OpenVerpackung installation. You name the address. The agent works with the rights of the person who signs in. Confirming an export stays in the browser. The app does not license packaging, register anyone, or make a pack compliant.
 
-The planned repository is [krautdawg/openverpackung](https://github.com/krautdawg/openverpackung). It is not created yet. There is no public demo and no hosted price.
-
 [User guide](../../docs/guide.md) · [Anleitung](../../docs/anleitung.md) · [Agents](../../docs/agents.md)
 
 ## What it looks like
@@ -57,9 +55,9 @@ The app does not register you with LUCID. You upload the file in your own sessio
 
 Version 1 does not write the intra-year file. HMM1 is valid in the schema. The refusal names that limit.
 
-There is no public demo. Do not put real customer rows into a shared test account.
+The public demo is shared. Do not put real customer rows into it.
 
-The hosted price is not set. This page does not offer one.
+This page does not offer a hosted booking.
 
 ## Development
 
@@ -67,4 +65,4 @@ The hosted price is not set. This page does not offer one.
 
 ## About
 
-OpenVerpackung is a working name of this repository, not a published product. It is not a dual system and not the packaging register. Licence: [AGPL-3.0-only](../../LICENSE). Imprint and privacy depend on the operator of the installation. They are not in this plugin.
+OpenVerpackung is not a dual system and not the packaging register. Licence: [AGPL-3.0-only](../../LICENSE). Imprint and privacy depend on the operator of the installation. They are not in this plugin.

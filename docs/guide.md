@@ -2,8 +2,6 @@
 
 For a small shipper in Germany who wants to keep packaging quantities and prepare a file. Bold words are the English labels in the interface. The German guide is [anleitung.md](anleitung.md). Install: [operations.md](operations.md).
 
-OpenVerpackung is a working name and is not published. There is no hosted price and no public demo.
-
 The app does not license packaging, does not register anyone, and does not make a pack compliant. It stores no password for a register and calls none. You upload the file yourself.
 
 ## 1. Set up
@@ -115,4 +113,4 @@ It does not license packaging, register anyone, file a report, write a declarati
 
 ## Something missing?
 
-Open an [issue](https://github.com/krautdawg/openverpackung/issues/new/choose) once the repository exists. It is not created yet. No real customer names, no credentials. The forms ask: **How did you find us, and what do you use today?**
+Open an [issue](https://github.com/krautdawg/openverpackung/issues/new/choose). No real customer names, no credentials. The forms ask: **How did you find us, and what do you use today?**

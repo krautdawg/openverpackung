@@ -36,7 +36,7 @@ Unter **Einstellungen → Agenten → Token für Skripte** erstellst Du ein Toke
 
 ### Öffentliche Demo
 
-Eine öffentliche Demo gibt es noch nicht. Bis es eine gibt: keine echten Kundendaten, auch nicht in einem Testzugang, den sich mehrere Leute teilen.
+Die öffentliche Demo ist geteilt. Trag dort keine echten Kundendaten ein, auch nicht in einem Zugang, den sich mehrere Leute teilen.
 
 ## English
 
@@ -70,7 +70,7 @@ Under **Settings → Agents → Token for scripts** you create a token (`ov_pat_
 
 ### Public demo
 
-There is no public demo yet. Until there is one, do not enter real customer data, including in an account that several people share.
+The public demo is shared. Do not enter real customer data there, including in an account that several people share.
 
 ## Für Entwickler:innen
 

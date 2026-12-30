@@ -2,8 +2,6 @@
 
 Für einen kleinen Versand in Deutschland, der Mengen festhalten und eine Datei vorbereiten will. Fett gedruckte Wörter stehen so in der Oberfläche. Die englische Fassung ist [guide.md](guide.md). Installation: [operations.md](operations.md).
 
-OpenVerpackung ist ein Arbeitsname und noch nicht veröffentlicht. Es gibt keinen gehosteten Preis und keine öffentliche Demo.
-
 Die App lizenziert keine Verpackung, meldet niemanden an und macht keine Packung zulässig. Sie speichert kein Passwort für ein Register und ruft keins auf. Die Datei lädst Du selbst hoch.
 
 ## 1. Einrichten
@@ -115,4 +113,4 @@ Sie lizenziert keine Verpackung, registriert niemanden, reicht keine Meldung ein
 
 ## Etwas fehlt oder ist unklar?
 
-Schreib ein [Issue](https://github.com/krautdawg/openverpackung/issues/new/choose), sobald das Repository existiert. Es ist noch nicht angelegt. Keine echten Kundennamen, keine Zugangsdaten. Die Formulare fragen: **Wie hast Du uns gefunden, und was nutzt Du heute?**
+Schreib ein [Issue](https://github.com/krautdawg/openverpackung/issues/new/choose). Keine echten Kundennamen, keine Zugangsdaten. Die Formulare fragen: **Wie hast Du uns gefunden, und was nutzt Du heute?**
